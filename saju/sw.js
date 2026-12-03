@@ -1,8 +1,8 @@
 /* 팔자한장 — 홈 화면·앱용 서비스 워커.
    늘 새 화면을 먼저 받고, 인터넷이 끊기면 저장해 둔 화면으로 연다.
    생년월일은 여기서 다루지 않는다(화면 파일만 저장). 파일을 고치면 CACHE 숫자와 index.html 의 ?v= 를 같이 올릴 것. */
-const CACHE = 'saju-v1';
-const SHELL = ['./', './index.html', './saju.js?v=20261127', './texts.js?v=20261127c', './lunar.js',
+const CACHE = 'saju-v2';
+const SHELL = ['./', './index.html', './saju.js?v=20261203', './texts.js?v=20261127c', './lunar.js',
   './manifest.json', './icon-192.png', './icon-512.png', './favicon.png', './privacy.html'];
 
 self.addEventListener('install', e => {

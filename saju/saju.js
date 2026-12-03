@@ -113,6 +113,40 @@
     var loc = shift(y, m, d, h, mi, dstMin + solarMin);
     if (known && solarMin) notes.push('태어난 곳 기준 해 시각으로 ' + Math.abs(solarMin) + '분 ' + (solarMin < 0 ? '빼서' : '더해서') + ' 시주를 정했어요.');
 
+    // 1948~1961년 여름엔 서머타임이 있던 해가 있지만 날짜를 아직 확인하지 못해 보정하지 않는다 → 알려만 준다
+    if (known && y >= 1948 && y <= 1961 && m >= 5 && m <= 9) {
+      notes.push('이 무렵 여름엔 서머타임을 쓴 해가 있었어요. 정확한 기간을 확인하지 못해 보정하지 않았어요 — 시가 바뀌는 경계 근처에 태어났다면 시주가 한 칸 다를 수 있어요.');
+    }
+
+    // 「실제 순간」 기준 연·월 기둥 (시계 시각 → 절기 계산용 시각)
+    function ymAt(hh, mm) {
+      var t = shift(y, m, d, hh, mm, (known ? dstMin : 0) - (mer - 120) * 4);
+      var e = L.Solar.fromYmdHms(t.y, t.m, t.d, t.h, t.mi, 0).getLunar().getEightChar();
+      e.setSect(1);
+      return { y: e.getYear(), m: e.getMonth() };
+    }
+    // 시각을 모르는데 이날 절기가 바뀌면 띠·월이 시각에 따라 달라진다 → 바뀌는 시각을 찾아 알려 준다
+    var jieqiDay = null;
+    if (!known) {
+      var a0 = ymAt(0, 0), a1 = ymAt(23, 59);
+      if (a0.y !== a1.y || a0.m !== a1.m) {
+        var lo = 0, hi = 1439;            // lo 는 앞쪽과 같음, hi 는 달라짐
+        while (hi - lo > 1) {
+          var mid = (lo + hi) >> 1, am = ymAt(Math.floor(mid / 60), mid % 60);
+          if (am.y === a0.y && am.m === a0.m) lo = mid; else hi = mid;
+        }
+        var ko = function (gz) { return GAN_KO[gIdx(gz.charAt(0))] + ZHI_KO[zIdx(gz.charAt(1))]; };
+        var at = pad(Math.floor(hi / 60)) + ':' + pad(hi % 60);
+        jieqiDay = { at: at, before: a0, after: a1 };
+        var part = function (v) {
+          return (a0.y !== a1.y ? ANIMAL[zIdx(v.y.charAt(1))] + '띠(' + ko(v.y) + '년)·' : '') + ko(v.m) + '월';
+        };
+        notes.push('<b>이날은 절기가 바뀌는 날이라 태어난 시각에 따라 ' + (a0.y !== a1.y ? '띠와 ' : '') + '달 기둥이 달라져요.</b> ' +
+          '시계로 ' + at + ' 전에 태어났으면 ' + part(a0) + ', 그 뒤면 ' + part(a1) + '이에요. ' +
+          '시간을 몰라서 낮 12시 기준(' + part(ymAt(12, 0)) + ')으로 풀었어요. 태어난 시간을 알면 넣어 보세요.');
+      }
+    }
+
     var ecA = L.Solar.fromYmdHms(cst.y, cst.m, cst.d, cst.h, cst.mi, 0).getLunar().getEightChar();
     var ecB = L.Solar.fromYmdHms(loc.y, loc.m, loc.d, loc.h, loc.mi, 0).getLunar().getEightChar();
     ecA.setSect(1); ecB.setSect(1);
@@ -157,7 +191,7 @@
     return {
       solar: { y: y, m: m, d: d }, lunar: lunarDate, timeKnown: known, pillars: pillars, dayGan: dayGan,
       dayEl: GAN_EL[gIdx(dayGan)], dayYang: gIdx(dayGan) % 2 === 0,
-      count: count, groups: groups, daeun: daeun, notes: notes,
+      count: count, groups: groups, daeun: daeun, notes: notes, jieqiDay: jieqiDay,
       animal: ANIMAL[zIdx(pillars[3].zhi)], yearZhi: pillars[3].zhi, dayZhi: pillars[1].zhi
     };
   }
