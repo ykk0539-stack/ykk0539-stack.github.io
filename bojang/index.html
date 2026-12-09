@@ -87,6 +87,37 @@ input.num{width:120px;border:1.5px solid var(--line);border-radius:12px;padding:
 .item .why{font-size:14px;color:var(--sub);margin-top:2px}
 .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)} .unk{color:var(--unk)} .cut{color:var(--cut)}
 .bg-ok{background:var(--ok)} .bg-warn{background:var(--warn)} .bg-bad{background:var(--bad)} .bg-unk{background:var(--unk)} .bg-cut{background:var(--cut)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.badges a{display:block;text-align:center;border-radius:12px;padding:9px 2px 8px;text-decoration:none;background:#f4f2ee;color:var(--ink)}
+.badges b{display:block;font-size:22px;line-height:1.1}
+.badges small{font-size:11.5px;color:var(--sub);white-space:nowrap;letter-spacing:-.3px}
+.badges a.on.xb{background:#f8e3de} .badges a.on.xd{background:#e2eaf4} .badges a.on.xc{background:#e9edf2} .badges a.on.xf{background:#f8ecda}
+.badges a.on.xb b{color:var(--bad)} .badges a.on.xd b{color:var(--cut)} .badges a.on.xc b{color:#5b6f86} .badges a.on.xf b{color:#a46a1c}
+.grp{border-radius:16px;padding:14px 14px 6px;margin-top:12px;border:1px solid var(--line)}
+.grp:first-child{margin-top:0}
+.grp h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.grp h3 .n{margin-left:auto;font-size:13px;font-weight:700;border-radius:20px;padding:1px 9px;background:#fff}
+.grp .gsub{font-size:13px;color:var(--sub);margin:3px 0 6px}
+.grp.xb{background:#fdf4f2;border-color:#f0d3cc} .grp.xb h3{color:var(--bad)}
+.grp.xd{background:#f3f6fb;border-color:#d6e0ee} .grp.xd h3{color:var(--cut)}
+.grp.xc{background:#f6f7f9;border-color:#dfe3e8} .grp.xc h3{color:#5b6f86}
+.grp.xf{background:#fdf8ef;border-color:#efdcbc} .grp.xf h3{color:#a46a1c}
+.gi{border-top:1px solid rgba(0,0,0,.06);padding:10px 0}
+.gi:first-of-type{border-top:0}
+.gi .nm{font-weight:700;font-size:15.5px}
+.gi .one{font-size:14px;color:var(--ink);margin-top:2px}
+.gi details{margin-top:4px}
+.gi summary{font-size:12.5px;color:var(--sub);cursor:pointer;list-style:none}
+.gi summary::-webkit-details-marker{display:none}
+.gi summary::before{content:"자세히 ▾"}
+.gi details[open] summary::before{content:"접기 ▴"}
+.gi details p{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.gnone{font-size:14px;color:var(--sub);padding:6px 0 10px}
+.meter{display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:4px;margin-top:6px;font-size:12.5px;color:var(--sub)}
+.meter i{order:3;flex:0 0 100%;height:8px;border-radius:8px;background:#efe6d6;position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--warn);border-radius:8px}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.more>summary{cursor:pointer;font-weight:700;font-size:15px}
 .prem{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--main-soft);font-size:14.5px}
 /* 설계서 */
 .plan-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
@@ -100,6 +131,9 @@ table.plan td .why{display:block;font-size:12.5px;color:var(--sub);font-weight:4
 .tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px;font-weight:700}
 .tag.p1{background:#f6dcd6;color:var(--bad)} .tag.p2{background:#f7e8d1;color:#a46a1c} .tag.p3{background:#e3ebe7;color:var(--main)}
 .note{font-size:13px;color:var(--sub);margin-top:12px}
+.aiout{margin-top:14px;font-size:15px;line-height:1.65}
+.aiout h3{font-size:15.5px;margin:16px 0 4px;color:var(--main)}
+.aiout ul{margin:0;padding-left:18px} .aiout li{margin:3px 0}
 .keep li,.check li{font-size:14px;margin:4px 0}
 .keep,.check{padding-left:18px;margin:6px 0 0}
 footer{font-size:12px;color:var(--sub);margin-top:26px;line-height:1.7}
@@ -181,13 +215,17 @@ footer b{color:var(--ink)}
       <div class="ring" id="ring"><div><span><b id="score">0</b><small>보장 점수</small></span></div></div>
       <div class="sum" id="sumText"></div>
     </div>
-    <div class="legend">
-      <span><i class="dot bg-ok"></i>충분</span><span><i class="dot bg-warn"></i>조금 부족</span>
-      <span><i class="dot bg-bad"></i>비어 있음</span><span><i class="dot bg-cut"></i>겹침·줄여도 됨</span><span><i class="dot bg-unk"></i>모름</span>
-    </div>
+    <div class="badges" id="badges"></div>
   </div>
   <div class="card" id="itemList"></div>
   <div class="card" id="premCard" hidden></div>
+  <div class="card" id="aiCard" hidden>
+    <h2>AI 보장 거울</h2>
+    <p class="lead" id="aiLead">위 점검 결과를 AI가 한 번 더 비춰 봐요. 겹친 것과 빈 곳, 헷갈리는 담보의 뜻을 말로 풀어 드려요.</p>
+    <p class="note" style="margin-top:6px">누르면 <b>담보 이름·금액과 점검 결과만</b> AI에게 보내요. 이름·주민번호·증권번호·연락처는 보내지 않고, 저희 쪽 어디에도 저장하지 않아요.</p>
+    <button class="btn" id="aiBtn" style="margin-top:12px" onclick="askMirror()">AI 해설 받기</button>
+    <div id="aiOut" class="aiout" hidden></div>
+  </div>
   <div class="card noprint">
     <h2>나한테 맞춘 설계는 어떻게 생겼을까?</h2>
     <p class="lead" style="margin-bottom:14px">지금 점검한 내용으로 설계서를 바로 만들어 보여 드려요. 보기만 해도 되고, 연락처도 묻지 않아요.</p>
@@ -391,6 +429,29 @@ const CUT_SHORT={
   daily:"보험료에 비해 받는 돈이 작은 편이에요. 병원비는 실손이 돌려줘요."
 };
 
+/* 없는·넣어야 할 보장 — 한 줄 이유 */
+const WHAT={
+  silson:"병원비 낸 만큼 돌려받는 보험",
+  cancer:"암 진단 받으면 한 번에 받는 돈",
+  brain:"뇌출혈·뇌경색 진단 때 받는 돈",
+  heart:"심근경색·협심증 진단 때 받는 돈",
+  surgery:"수술할 때마다 받는 돈",
+  liab:"실수로 남에게 준 피해를 물어 주는 보험",
+  driver:"사고 때 벌금·합의금·변호사비",
+  death:"내가 없을 때 가족에게 가는 돈"
+};
+const GAP_SHORT={
+  silson:"병원비를 돌려받는 기본이에요",
+  silsonAlone:"다른 보험을 정리해도 실손은 남게",
+  cancer:"진단 받으면 한 번에 받는 생활비",
+  brain:"뇌경색까지 되는 「뇌혈관질환」으로",
+  heart:"협심증까지 되는 「허혈성심장질환」으로",
+  surgery:"수술 뒤 쉬는 동안 쓸 돈",
+  liab:"실수로 남에게 준 피해를 물어 줘요",
+  driver:"사고 때 벌금·합의금·변호사비",
+  death:"내가 없을 때 가족이 버틸 돈"
+};
+
 function analyze(){
   const a=age(), fam=S.family, drive=S.drive==="y" || (S.drive!=="n" && C.driver!=null);
   const out=[];
@@ -483,6 +544,9 @@ function scoreOf(list){
 let LAST=[];
 function showResult(noNav){
   LAST=analyze();
+  const ai=document.getElementById("aiCard");
+  ai.hidden=!aiEndpoint(); document.getElementById("aiOut").hidden=true; document.getElementById("aiBtn").textContent="AI 해설 받기";
+  if(CONSULT) document.getElementById("aiLead").textContent="상담용: 손님 옆에서 같이 볼 수 있게 조금 더 자세히, 손님께 물어볼 것까지 뽑아 드려요.";
   const sc=scoreOf(LAST);
   const cnt=t=>LAST.filter(x=>x.st===t).length;
   document.getElementById("score").textContent= sc===null?"-":sc;
@@ -496,16 +560,45 @@ function showResult(noNav){
   else if(bad===0&&warn===0) head="기본은 잘 갖춰 두셨어요";
   else if(bad+warn<=2) head="거의 다 됐고, 한두 곳만 비어요";
   else head="꼭 필요한 곳 몇 군데가 비어 있어요";
-  document.getElementById("sumText").innerHTML=
-    `<span class="big">${head}</span>충분 ${ok} · 부족 ${warn} · 빈 곳 ${bad}${tied?" · 실손 묶임":""}${cut?` · 줄일 곳 ${cut}`:""}${unk?` · 모름 ${unk}`:""}`;
-
-  const label={ok:"충분",warn:"조금 부족",bad:"비어 있음",unk:"모름",cut:"줄여도 됨"};
+  // 네 칸: 없는 부분 · 중복된 부분 · 없어도 될 부분 · 넣어야 할 부분
   const DUP={silson:1,liab:1,driver:1};   // 겹쳐서 하나만 남기면 되는 것
-  const order={bad:0,warn:1,cut:2,unk:3,ok:4};
-  const sorted=[...LAST].sort((a,b)=>order[a.st]-order[b.st]);
-  document.getElementById("itemList").innerHTML="<h2 style='margin-bottom:6px'>하나씩 보면</h2>"+sorted.map(x=>
-    `<div class="item"><span class="bar bg-${x.st}"></span><div><span class="name">${x.name}</span><span class="state ${x.st}">${x.st==="cut"&&DUP[x.k]?"겹침": x.k==="silsonAlone"&&x.st==="warn"?"묶여 있음": label[x.st]}</span><div class="why">${x.why}</div></div></div>`
-  ).join("");
+  const G={
+    bad: LAST.filter(x=>x.st==="bad"),
+    dup: LAST.filter(x=>x.st==="cut"&&DUP[x.k]),
+    cut: LAST.filter(x=>x.st==="cut"&&!DUP[x.k]),
+    fill: LAST.filter(x=>x.st==="bad"||x.st==="warn").sort((a,b)=>(a.prio||3)-(b.prio||3))
+  };
+  const BADGE=[["bad","없는 곳"],["dup","겹친 곳"],["cut","없어도 될 곳"],["fill","채울 곳"]];
+  const XC={bad:"xb",dup:"xd",cut:"xc",fill:"xf"};
+  document.getElementById("sumText").innerHTML=`<span class="big">${head}</span>`;
+  document.getElementById("badges").innerHTML=BADGE.map(([k,t])=>
+    `<a href="#g-${k}" class="${XC[k]}${G[k].length?" on":""}" onclick="event.preventDefault();document.getElementById('g-${k}').scrollIntoView({behavior:'smooth',block:'start'})"><b>${G[k].length}</b><small>${t}</small></a>`).join("");
+
+  const more=x=>x.why?`<details><summary></summary><p>${x.why}</p></details>`:"";
+  const gi=(x,one,extra="")=>`<div class="gi"><div class="nm">${x.name}</div><div class="one">${one}</div>${extra}${more(x)}</div>`;
+  const pt={1:"먼저",2:"다음",3:"여유 되면"}, ptc={1:"p1",2:"p2",3:"p3"};
+  const fillLine=x=>{
+    const p=Math.min(Math.max(x.prio||3,1),3);
+    const tag=`<span class="tag ${ptc[p]}">${pt[p]}</span>`;
+    if(x.st==="bad") return [tag+"새로 넣기"+(x.k==="brain"||x.k==="heart"? " · "+GAP_SHORT[x.k] : ""),""];
+    if(x.k==="silsonAlone") return [tag+"실손만 따로 들기 · 새 실손이 된 뒤에 기존 것 정리",""];
+    if(x.k==="death"&&!x.have) return [tag+"병으로 사망할 때도 나오게 질병사망 더하기",""];
+    if(x.need&&x.have){
+      const w=Math.min(100,Math.round(x.have/x.need*100));
+      return [tag+"금액 늘리기",`<div class="meter"><span>지금 ${x.ht}</span><i style="--w:${w}%"></i><span>기준 ${man(x.need)}</span></div>`];
+    }
+    return [tag+"보장 범위 넓히기 · "+(GAP_SHORT[x.k]||""),""];
+  };
+  const box=(k,title,sub,items,row)=>`<div class="grp ${XC[k]}" id="g-${k}"><h3>${title}<span class="n">${items.length}</span></h3><div class="gsub">${sub}</div>`+
+    (items.length? items.map(row).join("") : `<div class="gnone">없어요</div>`)+`</div>`;
+  const okL=LAST.filter(x=>x.st==="ok"), unkL=LAST.filter(x=>x.st==="unk");
+  document.getElementById("itemList").innerHTML=
+    box("bad","없는 부분","증권에 아예 없는 보장이에요",G.bad,x=>gi(x,WHAT[x.k]||"비어 있어요"))+
+    box("dup","중복된 부분","여러 개 있어도 더 받지 않아요. 하나만 남기면 돼요",G.dup,x=>gi(x,CUT_SHORT[x.k]||"하나만 남기면 돼요"))+
+    box("cut","없어도 될 부분","보험료에 비해 얻는 게 적거나, 지금 형편보다 큰 것",G.cut,x=>gi(x,x.cs||CUT_SHORT[x.k]||"보험료가 부담되면 줄일 후보예요"))+
+    box("fill","넣어야 할 부분","채우면 좋은 순서예요",G.fill,x=>{const [o,e]=fillLine(x);return gi(x,o,e);})+
+    (unkL.length?`<details class="more" open><summary>증권에서 확인해 볼 것 (${unkL.length})</summary>${unkL.map(x=>gi(x,"모름으로 골랐어요. 증권에서 있는지·얼마인지 봐 주세요")).join("")}</details>`:"")+
+    (okL.length?`<details class="more"><summary>그대로 두면 되는 것 (${okL.length})</summary>${okL.map(x=>gi(x,"충분해요")).join("")}</details>`:"");
 
   // 보험료 비율
   const p=parseFloat(document.getElementById("premium").value);
@@ -856,6 +949,50 @@ function applyRead(per, failed, skipped=[]){
   if(failed.length) h+=`<div class="found">읽지 못한 파일: ${failed.map(x=>x.replace(/</g,"&lt;")).join(", ")}. 인터넷 연결을 확인하고 다시 올려 주세요. 그래도 안 되면 증권 화면을 사진으로 찍어 올려도 돼요.</div>`;
   fd.innerHTML=h; fd.hidden=!h;
   buildCovers();
+}
+
+/* ===== AI 보장 거울 해설 ===== */
+const CONSULT = new URLSearchParams(location.search).has("consult");
+function aiEndpoint(){
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return "/ai";   // 사장님 PC 상담용(상담AI.py)
+  return "";   // 공개 사이트(손님 휴대폰)에서는 AI 칸을 보이지 않음 — 유료 API를 쓰지 않기로 함(2026-12-09)
+}
+function mirrorData(){
+  const st={ok:"충분",warn:"조금 부족",bad:"비어 있음",unk:"모름",cut:"줄여도 됨·겹침"};
+  const lab=(k,v)=>{ const o=(OPTS[k]||[]).find(x=>x[0]===v); return o?o[1]:null; };
+  return {
+    consult: CONSULT,
+    손님: { 나이: age(), 성별: lab("sex",S.sex), 함께_사는_가족: S.family.map(v=>lab("family",v)), 운전: lab("drive",S.drive),
+           한달_소득: lab("income",S.income), 한달_보험료_만원: parseFloat(document.getElementById("premium").value)||null },
+    점검_결과: LAST.map(x=>({담보: x.name, 상태: st[x.st], 지금_만원: x.have||null, 기준_만원: x.need||null, 앱_설명: x.why})),
+    증권에서_읽은_담보: combine(READS).map((r,i)=>({보험: i+1, 실손_있음: r.silson, 담보_만원: r.items}))   // 증권번호·이름은 넣지 않음
+  };
+}
+function esc(t){ return t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function mirrorHtml(t){
+  let h="", ul=false;
+  t.split(/\n/).forEach(L=>{
+    L=L.trim().replace(/\*\*/g,""); if(!L) return;
+    if(/^#{1,3}\s/.test(L)){ if(ul){h+="</ul>";ul=false;} h+=`<h3>${esc(L.replace(/^#+\s*/,""))}</h3>`; }
+    else if(/^[-•·]\s?/.test(L)){ if(!ul){h+="<ul>";ul=true;} h+=`<li>${esc(L.replace(/^[-•·]\s?/,""))}</li>`; }
+    else { if(ul){h+="</ul>";ul=false;} h+=`<p style="margin:6px 0">${esc(L)}</p>`; }
+  });
+  return h+(ul?"</ul>":"");
+}
+async function askMirror(){
+  const url=aiEndpoint(), out=document.getElementById("aiOut"), b=document.getElementById("aiBtn");
+  if(!url) return;
+  b.disabled=true; b.textContent="AI가 보는 중… (30초쯤 걸려요)";
+  out.hidden=false; out.innerHTML="";
+  try{
+    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(mirrorData())});
+    const j=await r.json().catch(()=>({error:"답을 읽지 못했어요."}));
+    if(j.text){
+      out.innerHTML=mirrorHtml(j.text)+`<p class="note">AI가 위 점검 결과와 증권에서 읽은 담보만 보고 쓴 설명이에요. 실제 보장과 지급 조건은 가입한 상품의 약관을 따라요.</p>`;
+      b.textContent="다시 받기";
+    } else { out.innerHTML=`<p class="note">${esc(j.error||"해설을 받지 못했어요.")}</p>`; b.textContent="다시 눌러 보기"; }
+  }catch(e){ out.innerHTML=`<p class="note">AI 해설 서버에 닿지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>`; b.textContent="다시 눌러 보기"; }
+  b.disabled=false;
 }
 
 /* ===== 홈 화면 앱 (PWA) ===== */
