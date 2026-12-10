@@ -256,7 +256,7 @@ const CONFIG = {
   company: "메리츠화재 전속 보험설계사",
   regNo: "20080183090015",        // 설계사 등록번호 (e-클린보험서비스 기본정보 2026-11-23 확인)
   phone: "01056680539",           // 문자 받을 번호 (업무폰)
-  kakao: "",                      // 카카오톡 채널·오픈채팅 주소 (없으면 비워 둠)
+  kakao: "https://pf.kakao.com/_rGixmX/chat", // 카카오톡 채널 「AI 보장 거울」 1:1 채팅 (2026-12-10 새 채널)
   reviewNo: ""                    // 광고 심의필 번호 (받으면 넣기)
 };
 
@@ -1010,6 +1010,7 @@ if("serviceWorker" in navigator && location.protocol==="https:") navigator.servi
    `갱신형 보험은 갱신할 때 보험료가 오를 수 있어요.<br>`+
    (n||CONFIG.regNo ? `<b>${n||""}</b> ${CONFIG.company}${CONFIG.regNo?` · 등록번호 ${CONFIG.regNo}`:""}<br>`:"")+
    (CONFIG.reviewNo? `심의필 ${CONFIG.reviewNo}<br>`:"")+
+   (CONFIG.kakao? `<a href="${CONFIG.kakao.replace(/\/chat$/,"")}" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 「보장거울」 추가하기</a> · `:"")+
    `<a href="privacy.html" style="color:inherit">개인정보 처리방침</a>`;
 })();
 </script>
