@@ -176,13 +176,30 @@
     none: ''
   };
 
+  /* 오행별 행운 표 — 색·숫자(하도 수)·방향·장소·음식(오미)·물건·사람.
+     good = 그 기운을 가진 사람의 좋은 모습(도움 되는 사람), bad = 그 기운이 넘친 모습(이미 많은 사람에게 피할 사람). */
   var LUCKY = [
-    { color: '초록', dir: '동쪽', num: '3, 8' },
-    { color: '빨강', dir: '남쪽', num: '2, 7' },
-    { color: '노랑', dir: '가운데', num: '5, 10' },
-    { color: '흰색', dir: '서쪽', num: '4, 9' },
-    { color: '검정·남색', dir: '북쪽', num: '1, 6' }
+    { color: '초록', dir: '동쪽', num: '3, 8', place: '숲·공원·나무 많은 길', food: '신맛·푸른 채소 (시금치·매실·부추)', thing: '화분, 나무 소품',
+      good: '곧고 앞장서는 사람, 새 일을 같이 벌여 주는 사람', bad: '자기 방식만 밀어붙이는 고집 센 사람', badPlace: '사람 많고 경쟁이 붙는 곳' },
+    { color: '빨강', dir: '남쪽', num: '2, 7', place: '햇볕 잘 드는 곳, 밝고 사람 모이는 곳', food: '쓴맛·붉은 음식 (토마토·대추·쑥)', thing: '스탠드 조명, 향초',
+      good: '밝고 말 잘하는 사람, 분위기를 띄워 주는 사람', bad: '감정이 앞서고 일을 크게 벌이는 사람', badPlace: '시끄럽고 들뜬 자리, 술자리' },
+    { color: '노랑', dir: '가운데 (사는 곳 가까이)', num: '5, 10', place: '흙길·산책로, 집 근처 단골 가게', food: '단맛·곡물 (고구마·호박·잡곡밥)', thing: '도자기 그릇',
+      good: '느긋하고 믿음직한 사람, 내 말을 끝까지 들어 주는 사람', bad: '변화를 싫어하고 「원래 그래」만 말하는 사람', badPlace: '한자리에 오래 갇혀 있는 곳' },
+    { color: '흰색', dir: '서쪽', num: '4, 9', place: '조용하고 정돈된 곳, 도서관', food: '매운맛·흰 음식 (무·배·도라지)', thing: '금속 시계, 열쇠고리',
+      good: '원칙 있고 맺고 끊음이 확실한 사람', bad: '말이 날카롭고 잘잘못부터 따지는 사람', badPlace: '다툼이나 따지는 일이 있는 자리' },
+    { color: '검정·남색', dir: '북쪽', num: '1, 6', place: '물가·강변·바다', food: '짠맛·검은 음식 (검은콩·미역·김)', thing: '물병, 작은 어항',
+      good: '생각 깊고 차분한 사람, 조용히 들어 주는 사람', bad: '걱정과 계산이 많고 속을 안 보이는 사람', badPlace: '늦은 밤 어둡고 외진 곳' }
   ];
+  // 오늘 행운 기운을 고른 까닭 — 오늘 일진 천간이 나에게 어떤 관계인지(elRelation 0~4)
+  var LUCK_WHY = [
+    '오늘은 나와 같은 기운이 들어와 힘이 넘치는 날이라, 그 힘을 밖으로 풀어 주는 {L} 기운이 행운이에요.',
+    '오늘은 내가 힘을 쏟는 날이라, 쏟은 힘이 결과로 이어지게 하는 {L} 기운이 행운이에요.',
+    '오늘은 돈·결과를 쫓는 날이라, 내 재주를 돈으로 이어 주는 {L} 기운이 행운이에요.',
+    '오늘은 나를 누르는 기운이 들어오는 날이라, 그 압박을 나를 살리는 힘으로 바꿔 주는 {L} 기운이 행운이에요.',
+    '오늘은 도움이 들어오는 날이라, 평소 내 사주에 모자란 {L} 기운을 채우기 좋아요.'
+  ];
+  // 지지 방향 (8방위로 줄임)
+  var ZHI_DIR = ['북쪽', '북동쪽', '북동쪽', '동쪽', '남동쪽', '남동쪽', '남쪽', '남서쪽', '남서쪽', '서쪽', '북서쪽', '북서쪽'];
 
   /* ── 쓴소리 (11/27 사장님: 다른 사주 앱은 좋은 말뿐 — 안 좋은 부분도 거침없이) ──
      성격·돈·연애·사람 관계의 약한 곳은 돌려 말하지 않고 쓴다.
@@ -448,7 +465,7 @@
   root.SajuText = {
     EL_MEAN: EL_MEAN, EL_HOW: EL_HOW, GOD_MEAN: GOD_MEAN, GOD_HOW: GOD_HOW,
     NEWYEAR: NEWYEAR, MONTH: MONTH, MONTH_ZHI: MONTH_ZHI, NY_ZHI: NY_ZHI, NY_TTI: NY_TTI, SAMJAE: SAMJAE, SAMJAE_NOTE: SAMJAE_NOTE, ILGAN: ILGAN, EL_MANY: EL_MANY, EL_NONE: EL_NONE, GROUP_STRONG: GROUP_STRONG, GROUP_NONE: GROUP_NONE,
-    TODAY: TODAY, TODAY_ZHI: TODAY_ZHI, YEAR: YEAR, DAEUN: DAEUN, MATCH_EL: MATCH_EL, MATCH_ZHI: MATCH_ZHI, MATCH_TTI: MATCH_TTI, LUCKY: LUCKY,
+    TODAY: TODAY, TODAY_ZHI: TODAY_ZHI, YEAR: YEAR, DAEUN: DAEUN, MATCH_EL: MATCH_EL, MATCH_ZHI: MATCH_ZHI, MATCH_TTI: MATCH_TTI, LUCKY: LUCKY, LUCK_WHY: LUCK_WHY, ZHI_DIR: ZHI_DIR,
     DARK: DARK, EL_MANY_DARK: EL_MANY_DARK, EL_NONE_DARK: EL_NONE_DARK, GROUP_STRONG_DARK: GROUP_STRONG_DARK, GROUP_NONE_DARK: GROUP_NONE_DARK,
     TODAY_DARK: TODAY_DARK, YEAR_DARK: YEAR_DARK, DAEUN_DARK: DAEUN_DARK, MATCH_EL_DARK: MATCH_EL_DARK, MATCH_ZHI_DARK: MATCH_ZHI_DARK };
 })(typeof window !== 'undefined' ? window : this);
